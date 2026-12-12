@@ -4,25 +4,20 @@ import (
 	"fmt"
 	"os"
 )
-
-// --- STRUCT: Untuk menyimpan semua data input (String, Integer, Float) ---
+ 
 type Penilaian struct {
 	NamaPelajar string
 	NamaMatkul  string
-
-	// Nilai Mentah (Float)
+ 
 	NilaiTugas float64
 	NilaiUTS   float64
 	NilaiUAS   float64
-
-	// Bobot Persentase (Integer)
+ 
 	BobotTugas int
 	BobotUTS   int
 	BobotUAS   int
-}
+} 
 
-// --- CONSTANT: Batas Nilai untuk Penentuan Grade ---
-// Nilai akhir (Float) harus >= batas ini untuk mendapatkan grade
 var BatasGrade = map[string]float64{
 	"A":  85.0,
 	"A-": 80.0,
@@ -31,9 +26,7 @@ var BatasGrade = map[string]float64{
 	"C":  55.0,
 	"D":  40.0,
 	// Dibawah 40.0 adalah E
-}
-
-// --- FUNGSI UTAMA ---
+} 
 func main() {
 	fmt.Println("==================================================")
 	fmt.Println("Sistem Penilaian Akademik Otomatis (A-E Grading)")
@@ -42,15 +35,12 @@ func main() {
 	for {
 		// Inisialisasi struct untuk menyimpan data
 		var data Penilaian
-
-		// --- INPUT DATA (String, Float, Integer) ---
-
+ 
 		fmt.Print("Masukkan Nama Pelajar: ")
 		fmt.Scanln(&data.NamaPelajar)
 		fmt.Print("Masukkan Nama Mata Kuliah: ")
 		fmt.Scanln(&data.NamaMatkul)
-
-		// Input Nilai (Float)
+ 
 		fmt.Println("\n--- INPUT NILAI MENTAH (0.0 - 100.0) ---")
 		fmt.Print("Nilai Tugas: ")
 		fmt.Scanln(&data.NilaiTugas)
@@ -58,8 +48,7 @@ func main() {
 		fmt.Scanln(&data.NilaiUTS)
 		fmt.Print("Nilai UAS: ")
 		fmt.Scanln(&data.NilaiUAS)
-
-		// Input Bobot (Integer)
+ 
 		fmt.Println("\n--- INPUT BOBOT (%) (0 - 100) ---")
 		fmt.Print("Bobot Tugas (%): ")
 		fmt.Scanln(&data.BobotTugas)
@@ -67,11 +56,9 @@ func main() {
 		fmt.Scanln(&data.BobotUTS)
 		fmt.Print("Bobot UAS (%): ")
 		fmt.Scanln(&data.BobotUAS)
-
-		// Panggil fungsi untuk memproses dan mencetak hasil
+ 
 		prosesDanCetakHasil(data)
-
-		// Tanya apakah ingin ulang
+ 
 		var ulang string
 		fmt.Print("\nApakah ingin menambahkan nilai baru? (y/n): ")
 		fmt.Scan(&ulang)
@@ -81,10 +68,8 @@ func main() {
 		}
 	}
 }
-
-// --- FUNGSI PROSES DAN OUTPUT ---
+ 
 func prosesDanCetakHasil(data Penilaian) {
-	// --- VALIDASI BOBOT (Boolean) ---
 	totalBobot := data.BobotTugas + data.BobotUTS + data.BobotUAS
 	isBobotValid := totalBobot == 100 // Variabel Boolean
 
@@ -92,20 +77,15 @@ func prosesDanCetakHasil(data Penilaian) {
 		fmt.Printf("\n[ERROR] Total bobot adalah %d%%. Total harus 100%%. Program dihentikan.\n", totalBobot)
 		os.Exit(1)
 	}
-
-	// --- KALKULASI NILAI AKHIR (Float) ---
-
-	// Mengkonversi bobot integer menjadi float untuk perhitungan
+ 
 	bobotTugasF := float64(data.BobotTugas) / 100.0
 	bobotUTSF := float64(data.BobotUTS) / 100.0
 	bobotUASF := float64(data.BobotUAS) / 100.0
-
-	// Nilai Akhir Angka (Float)
+ 
 	nilaiAkhirAngka := (data.NilaiTugas * bobotTugasF) +
 		(data.NilaiUTS * bobotUTSF) +
 		(data.NilaiUAS * bobotUASF)
-
-	// --- PENENTUAN GRADE DAN STATUS (String & Boolean) ---
+ 
 
 	gradeHuruf := "E" // Default Grade (String)
 	isLulus := false  // Status Kelulusan (Boolean)
@@ -129,8 +109,6 @@ func prosesDanCetakHasil(data Penilaian) {
 		gradeHuruf = "D"
 		isLulus = false // Grade D dianggap tidak lulus/remedial
 	}
-
-	// --- OUTPUT HASIL ---
 
 	fmt.Println("\n==================================================")
 	fmt.Println("HASIL PENILAIAN")
